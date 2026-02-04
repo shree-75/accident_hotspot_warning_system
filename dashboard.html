@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Road Safety Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="side-title">🚦 SafeRoute AI</div>
+
+    <div class="side-menu">
+        <a class="menu-item active">🏠 Dashboard</a>
+        <a class="menu-item" onclick="openModal()">👤 Your Profile</a>
+
+        <!-- VOICE CONTROLS -->
+        <a class="menu-item" onclick="enableVoice()" id="voiceBtn">
+            🔊 Voice ON
+        </a>
+        <a class="menu-item" onclick="stopVoice()">
+            🔇 Voice OFF
+        </a>
+
+        <a class="menu-item" href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<div class="content">
+<header>
+  <h2>Welcome, <span>{{profile.ph_no}}</span></h2>
+</header>
+
+<section class="cards-container">
+    <div class="card color1">
+       <h3>📍 Your Live Location</h3>
+       <p id="location-status">Waiting for GPS...</p>
+       <p><b>Latitude:</b> <span id="lat">--</span></p>
+       <p><b>Longitude:</b> <span id="lng">--</span></p>
+       <p id="dangerBox" class="warn safe">✔ Safe Zone</p>
+    </div>
+
+    <div class="card color2">
+        <h3>📊 Accident Heat Zones</h3>
+        <p>Hotspots generated using K-Means clustering.</p>
+    </div>
+</section>
+
+<div id="map"></div>
+</div>
+
+<!-- PROFILE POPUP -->
+<div id="profilePopup" class="popup">
+  <div class="popup-box">
+        <h2>👤 User Profile</h2>
+        <p><strong>Phone:</strong> {{profile.ph_no}}</p>
+        <p><strong>Gender:</strong> {{profile.gender}}</p>
+        <p><strong>Age:</strong> {{profile.age}}</p>
+        <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<input type="hidden" id="ph_no" value="{{profile.ph_no}}">
+
+<script src="/static/gps.js"></script>
+
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAYIMtEyvDF3q2QzJ95mucmokzhP8fRAP4&callback=initMap">
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restore Password - SafeRoute AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Restore Password</h2>
+
+    <form method="POST">
+        <input type="text" name="ph_no" placeholder="Registered Phone Number" required>
+        <button type="submit">Get Password</button>
+    </form>
+
+    {% if password %}
+        <p style="margin-top:10px;"><b>Password:</b> {{password}}</p>
+    {% endif %}
+
+    <p style="text-align:center;margin-top:10px;">
+        <a href="/login">Back to Login</a>
+    </p>
+</div>
+
+</body>
+</html>

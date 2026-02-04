@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account - SafeRoute AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    {% if msg %}
+      <p class="error">{{msg}}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="ph_no" placeholder="Phone Number" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <select name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="number" name="age" placeholder="Age">
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p style="text-align:center;margin-top:10px;">
+        <a href="/login">Back to Login</a>
+    </p>
+</div>
+
+</body>
+</html>
